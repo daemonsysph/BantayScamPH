@@ -1,0 +1,7 @@
+﻿<en-US>
+First release: offline lookup of Philippine phone numbers against a bundled community scam list. Enter a mobile or landline number to check it. Everything runs on your device: no account, no login, nothing uploaded.
+
+Listed numbers show a caution status with categories and last-reported date. If a number is not listed, the app says so plainly - absence is not a clean bill of health, since numbers can be spoofed or reassigned.
+
+Data: PH Scam DB (MIT). No data collected or shared.
+</en-US>
