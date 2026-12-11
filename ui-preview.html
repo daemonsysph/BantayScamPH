@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BantayScam PH — screen mock</title>
+<style>
+  :root {
+    --bg: #f7f7f9;
+    --surface: #ffffff;
+    --text: #14161c;
+    --muted: #5b6070;
+    --rule: #dcdfe6;
+    --primary: #1f6feb;
+    --primary-text: #ffffff;
+    --caution-bg: #fdecea;
+    --caution-fg: #611a15;
+    --none-bg: #e7f0ff;
+    --none-fg: #10243d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0d14;
+      --surface: #141722;
+      --text: #e8eaf0;
+      --muted: #a2a8b8;
+      --rule: #2a2f3d;
+      --primary: #6cb6ff;
+      --primary-text: #06121f;
+      --caution-bg: #3a1d1b;
+      --caution-fg: #ffd7d2;
+      --none-bg: #16263d;
+      --none-fg: #cfe3ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    justify-content: center;
+  }
+  .phone {
+    width: 360px;
+    max-width: 100%;
+    background: var(--surface);
+    border-radius: 28px;
+    padding: 16px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+  }
+  .screen {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 24px;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  h1 { font-size: 1.6rem; margin: 0; }
+  .lede { margin: 0; color: var(--muted); line-height: 1.45; }
+  .field {
+    border: 1.5px solid var(--rule);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field label { font-size: 0.8rem; color: var(--muted); }
+  .field .placeholder { font-size: 1rem; }
+  .button {
+    background: var(--primary);
+    color: var(--primary-text);
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .card { border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .card h2 { margin: 0; font-size: 1.1rem; }
+  .card p { margin: 0; line-height: 1.4; font-size: 0.95rem; }
+  .card .num { font-size: 0.85rem; opacity: 0.85; }
+  .caution { background: var(--caution-bg); color: var(--caution-fg); }
+  .none { background: var(--none-bg); color: var(--none-fg); }
+  .meta { margin-top: auto; color: var(--muted); font-size: 0.75rem; line-height: 1.4; }
+  .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+</style>
+</head>
+<body>
+
+  <div class="phone">
+    <div class="label">1. Idle / entry</div>
+    <div class="screen" style="margin-top: 8px;">
+      <h1>BantayScam PH</h1>
+      <p class="lede">Check a Philippine number against the bundled community list. Everything runs on your device; nothing is uploaded.</p>
+      <hr class="rule" style="border:0;border-top:1px solid var(--rule);width:100%;">
+      <div class="field">
+        <label>Phone number</label>
+        <span class="placeholder">0917 123 4567</span>
+      </div>
+      <div class="button">Check number</div>
+      <div class="meta">Data source: PH Scam DB (MIT), bundled revision 2026-08-27T11:32:52Z, 43 entries.</div>
+    </div>
+  </div>
+
+  <div class="phone">
+    <div class="label">2. Result — listed (caution)</div>
+    <div class="screen" style="margin-top: 8px;">
+      <h1>BantayScam PH</h1>
+      <p class="lede">Check a Philippine number against the bundled community list. Everything runs on your device; nothing is uploaded.</p>
+      <hr class="rule" style="border:0;border-top:1px solid var(--rule);width:100%;">
+      <div class="field">
+        <label>Phone number</label>
+        <span class="placeholder">0917 1009 579</span>
+      </div>
+      <div class="button">Check number</div>
+      <div class="card caution">
+        <h2>Listed: caution</h2>
+        <p>This number appears in the community list with a caution verdict.</p>
+        <p>Categories: spam</p>
+        <p>Last reported: 2026-08-19</p>
+        <p>Reports: 1</p>
+        <p class="num">+639171009579</p>
+      </div>
+      <div class="meta">Data source: PH Scam DB (MIT), bundled revision 2026-08-27T11:32:52Z, 43 entries.</div>
+    </div>
+  </div>
+
+  <div class="phone">
+    <div class="label">3. Result — not listed</div>
+    <div class="screen" style="margin-top: 8px;">
+      <h1>BantayScam PH</h1>
+      <p class="lede">Check a Philippine number against the bundled community list. Everything runs on your device; nothing is uploaded.</p>
+      <hr class="rule" style="border:0;border-top:1px solid var(--rule);width:100%;">
+      <div class="field">
+        <label>Phone number</label>
+        <span class="placeholder">0917 123 4567</span>
+      </div>
+      <div class="button">Check number</div>
+      <div class="card none">
+        <h2>Not in the database</h2>
+        <p>No community report was found for +639171234567.</p>
+        <p>Absence is not a clean bill of health. Caller numbers can be spoofed and numbers can be reassigned.</p>
+      </div>
+      <div class="meta">Data source: PH Scam DB (MIT), bundled revision 2026-08-27T11:32:52Z, 43 entries.</div>
+    </div>
+  </div>
+
+</body>
+</html>
