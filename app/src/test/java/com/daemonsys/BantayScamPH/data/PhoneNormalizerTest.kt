@@ -179,4 +179,70 @@ class PhoneNormalizerTest {
         assertEquals(Reason.TooShort, reason("+63"))
         assertEquals(Reason.TooShort, reason("00"))
     }
+
+    // --- QA regression battery (paste realism) -----------------------------
+
+    @Test
+    fun `listed caution number is accepted in every form`() {
+        for (form in listOf("0917 100 9579", "+63 917 100 9579", "9171009579", "00639171009579")) {
+            assertEquals("$form should normalize", "+639171009579", ok(form).e164)
+        }
+    }
+
+    @Test
+    fun `pasted sms with trailing newline is tolerated`() {
+        assertEquals("+639171009579", ok("0917 100 9579\n").e164)
+    }
+
+    @Test
+    fun `two pasted numbers on separate lines are rejected`() {
+        assertEquals(Reason.MultipleNumbers, reason("09171009579\n09189999999"))
+    }
+
+    @Test
+    fun `semicolon separated numbers are rejected`() {
+        assertEquals(Reason.MultipleNumbers, reason("09171009579; 09189999999"))
+    }
+
+    @Test
+    fun `singapore number is foreign`() {
+        assertEquals(Reason.Foreign, reason("+65 6123 4567"))
+    }
+
+    @Test
+    fun `intl dialed us number is foreign`() {
+        assertEquals(Reason.Foreign, reason("001 415 555 0100"))
+    }
+
+    @Test
+    fun `unassigned 900 mobile block is rejected`() {
+        assertEquals(Reason.NotRecognized, reason("0900 555 1234"))
+    }
+
+    @Test
+    fun `eighty eight twenty two area with six digit subscriber`() {
+        assertEquals("+638822123456", ok("8822 123 456").e164)
+    }
+
+    @Test
+    fun `twelve digit 8xx run is not a ph shape`() {
+        assertEquals(Reason.NotRecognized, reason("8822 1234 5678"))
+    }
+
+    @Test
+    fun `thirteen digit toll free is accepted`() {
+        val result = ok("1800 123 456 789")
+        assertEquals("+631800123456789", result.e164)
+        assertEquals(Kind.TollFree, result.kind)
+    }
+
+    @Test
+    fun `trunk zero mistyped as 063 is rejected`() {
+        assertEquals(Reason.NotRecognized, reason("0639171234567"))
+    }
+
+    @Test
+    fun `lone plus sign is too short`() {
+        assertEquals(Reason.TooShort, reason("+"))
+    }
 }

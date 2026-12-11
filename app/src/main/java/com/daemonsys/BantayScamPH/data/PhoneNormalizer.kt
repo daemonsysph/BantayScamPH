@@ -14,8 +14,8 @@ package com.daemonsys.BantayScamPH.data
  *  - Toll-free: 1800 + 7-9 digits.
  *
  * Input rules:
- *  - Spaces, dashes, dots, parentheses, slashes and commas are accepted
- *    as separators.
+ *  - Whitespace plus dashes, dots, parentheses, slashes, commas and
+ *    semicolons are accepted as separators, so pasted SMS text works.
  *  - Letters and other text (prose, URLs, symbols) are rejected with
  *    [Reason.HasText] instead of being silently stripped.
  *  - More than one number is rejected with [Reason.MultipleNumbers].
@@ -36,8 +36,8 @@ object PhoneNormalizer {
     /** PH toll-free numbers per libphonenumber metadata (no trunk prefix). */
     private val TOLL_FREE = Regex("^1800\\d{7,9}$")
 
-    /** Characters allowed in an entry besides ASCII digits and '+'. */
-    private val SEPARATORS = " -./(),".toCharArray().toHashSet()
+    /** Non-whitespace characters allowed in an entry besides ASCII digits and '+'. */
+    private val SEPARATORS = " -./(),;".toCharArray().toHashSet()
 
     /** The kind of number accepted by [normalize]; the UI can display it. */
     enum class Kind { Mobile, Landline, TollFree }
@@ -72,7 +72,7 @@ object PhoneNormalizer {
         val trimmed = raw.trim()
         if (trimmed.isEmpty()) return Result.Invalid(Reason.Empty)
 
-        if (trimmed.any { it !in '0'..'9' && it != '+' && it !in SEPARATORS }) {
+        if (trimmed.any { !it.isWhitespace() && it !in '0'..'9' && it != '+' && it !in SEPARATORS }) {
             return Result.Invalid(Reason.HasText)
         }
 
@@ -83,7 +83,7 @@ object PhoneNormalizer {
         if (longRuns > 1) return Result.Invalid(Reason.MultipleNumbers)
 
         val d = trimmed.filter { it in '0'..'9' || it == '+' }
-        if (d.isEmpty()) return Result.Invalid(Reason.Empty)
+        if (d.isEmpty() || d == "+") return Result.Invalid(Reason.TooShort)
         if (d.count { it == '+' } > 1 || (d.contains('+') && !d.startsWith("+"))) {
             return Result.Invalid(Reason.NotRecognized)
         }
