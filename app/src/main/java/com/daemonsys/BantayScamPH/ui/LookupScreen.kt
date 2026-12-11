@@ -1,4 +1,4 @@
-package com.daemonsys.bantayscam.ui
+package com.daemonsys.BantayScamPH.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,9 +26,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.daemonsys.bantayscam.data.LookupResult
-import com.daemonsys.bantayscam.data.ScamDatabaseRepository
-import com.daemonsys.bantayscam.data.ScamEntry
+import com.daemonsys.BantayScamPH.data.LookupResult
+import com.daemonsys.BantayScamPH.data.ScamDatabaseRepository
+import com.daemonsys.BantayScamPH.data.ScamEntry
 import kotlinx.coroutines.launch
 
 @Composable

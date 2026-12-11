@@ -1,4 +1,4 @@
-package com.daemonsys.bantayscam.data
+package com.daemonsys.BantayScamPH.data
 
 import android.content.Context
 import kotlinx.coroutines.Dispatchers

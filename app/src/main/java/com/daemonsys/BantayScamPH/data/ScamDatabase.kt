@@ -1,4 +1,4 @@
-package com.daemonsys.bantayscam.data
+package com.daemonsys.BantayScamPH.data
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json

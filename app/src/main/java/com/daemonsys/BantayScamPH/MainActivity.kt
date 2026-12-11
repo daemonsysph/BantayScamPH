@@ -1,11 +1,11 @@
-package com.daemonsys.bantayscam
+package com.daemonsys.BantayScamPH
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.daemonsys.bantayscam.data.ScamDatabaseRepository
-import com.daemonsys.bantayscam.ui.BantayScamApp
+import com.daemonsys.BantayScamPH.data.ScamDatabaseRepository
+import com.daemonsys.BantayScamPH.ui.BantayScamApp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

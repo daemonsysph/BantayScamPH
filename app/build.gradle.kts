@@ -13,11 +13,11 @@ val releaseProps = Properties().apply {
 }
 
 android {
-    namespace = "com.daemonsys.bantayscam"
+    namespace = "com.daemonsys.BantayScamPH"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.daemonsys.bantayscam"
+        applicationId = "com.daemonsys.BantayScamPH"
         minSdk = 29
         targetSdk = 36
         versionCode = 1

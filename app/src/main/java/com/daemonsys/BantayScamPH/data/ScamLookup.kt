@@ -1,4 +1,4 @@
-package com.daemonsys.bantayscam.data
+package com.daemonsys.BantayScamPH.data
 
 sealed interface LookupResult {
     data class NotListed(val normalized: String) : LookupResult

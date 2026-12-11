@@ -1,4 +1,4 @@
-package com.daemonsys.bantayscam.data
+package com.daemonsys.BantayScamPH.data
 
 /**
  * Normalizes Philippine phone input to E.164 (+63...) for lookup.

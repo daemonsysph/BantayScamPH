@@ -1,4 +1,4 @@
-package com.daemonsys.bantayscam.data
+package com.daemonsys.BantayScamPH.data
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
