@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">BantayScam PH</string>
+    <string name="check_hint">Enter a Philippine mobile or landline number.</string>
+    <string name="check_action">Check number</string>
+    <string name="result_unknown">Not in the database</string>
+    <string name="result_unknown_note">This does not mean the number is safe. The list is not complete, and caller numbers can be spoofed.</string>
+    <string name="data_source">Data source: PH Scam DB (MIT licensed), bundled revision %1$s, %2$d entries.</string>
+</resources>

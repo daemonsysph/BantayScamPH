@@ -6,42 +6,53 @@ prepare a report for the National Telecommunications Commission (NTC).
 
 ## Status
 
-Phase 1 is a public Android preview on Google Play, in development. The
-preview ships one working feature: prepare and review an NTC complaint draft
-and open it in your email app. No sign-in, no uploads to DaemonSysPH.
+Phase 0 is a pure build and a developer-only closed test. No Google Play
+registration yet, no sign-in, no uploads to DaemonSysPH.
 
-Call screening, the shared blocklist, Google sign-in, and community evidence
-uploads stay off until the funding goal and the feature release checks pass.
-The [beta page](https://daemonsys.com/bantayscam/) explains what the funding
-covers and how reported data is handled. The waitlist is open there.
+The app checks a Philippine phone number against a bundled, MIT-licensed
+community list (PH Scam DB by WG Technology Labs). It runs entirely on device.
+The database is frozen for this build: the upstream revision is recorded in the
+app and in `app/src/main/assets/data/ph-scam-db.json`, so you can see exactly
+what a build contains.
+
+Call screening, the shared blocklist, Google sign-in, community evidence
+uploads, and the NTC complaint draft stay out until the funding goal and the
+feature release checks pass. The [beta page](https://daemonsys.com/bantayscam/)
+explains what the funding covers and how reported data is handled. The waitlist
+is open there.
 
 ## The build
 
 - Kotlin and Jetpack Compose, Android 10 and later
 - Application ID `com.daemonsys.bantayscam`, display name `BantayScam PH`
-- Firebase Authentication, Firestore, and Storage carry the funded community
-  features; the backend stays private
-- Screening uses an exact-number lookup against the server. The full
-  blocklist never ships in the APK, and a failed or expired lookup lets the
-  call ring.
+- Bundled lookup data: `app/src/main/assets/data/ph-scam-db.json`, with its MIT
+  license in `app/src/main/assets/data/PH_SCAM_DB_LICENSE.txt`
+- Input is normalized to E.164 before lookup, so `0917 123 4567`,
+  `+63 917 123 4567`, and `9171234567` resolve to the same entry
+- Landlines must include their area code; incomplete numbers are rejected with
+  a reason rather than guessed
+- Nothing is uploaded. There is no network permission and no account
 
-## NTC reporting
+## What the list can and cannot say
 
-For a suspected scam text, the app opens a complaint draft addressed to the
-NTC with your screenshot attached. You review it, add any ID they ask for,
-and send it from your own Gmail. The
-[official NTC form](https://ntc.gov.ph/text-spam-spam-report/) remains the
-fallback. Nothing in the draft goes to DaemonSysPH.
+The bundled entries carry a caution verdict from community reports, not a
+legal finding. A number that is not listed is not necessarily safe: the list
+is not complete, caller numbers can be spoofed, and numbers can be reassigned.
+The app says this on the result screen.
+
+## Data updates
+
+To refresh the bundle, replace `app/src/main/assets/data/ph-scam-db.json` with a
+new export from PH Scam DB, keep the `source`, `license`, and `upstreamGeneratedAt`
+fields accurate, update `count`, then rebuild. The bundled license file must
+travel with the data.
+
+## Privacy
 
 ## Privacy
 
 - No contact list upload, no ads, no data sale
-- Reports stay anonymous to other users; your name is not published with a flag
-- Evidence is kept only while the report is under review, then removed
-- The privacy notice ships in English and Filipino, with account deletion in
-  the app and on the web
-- Before shared reports go live, the data processing registers with the
-  National Privacy Commission under RA 10175
+- The bundled dataset is public and MIT-licensed; it contains no reporter identities
 
 ## License
 
