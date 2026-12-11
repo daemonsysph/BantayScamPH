@@ -1,0 +1,31 @@
+Short description (max 80 chars):
+
+Offline PH scam-number lookup. No account, no upload. Data: PH Scam DB (MIT).
+
+
+Full description (max 4000 chars):
+
+BantayScam PH helps you check a Philippine phone number against a bundled community scam list - offline, right on your device.
+
+WHAT IT DOES
+- Enter a mobile or landline number (mobile formats like 0917 123 4567, +63 917 123 4567, and international prefixes are normalized automatically).
+- See whether the number appears in the bundled dataset. Listed numbers show a "caution" status with the reported categories and last-reported date.
+- Landlines require an area code. Incomplete or non-Philippine input is rejected with a clear reason instead of being guessed.
+
+PRIVACY BY DESIGN
+- No account, no login, no sign-up.
+- No internet permission: nothing is uploaded, nothing leaves your device.
+- No ads, no analytics, no data sharing.
+- The bundled dataset is public and MIT-licensed (PH Scam Data / wgtechlabs). It contains no reporter identities.
+
+IMPORTANT: A LISTED NUMBER IS A CAUTION, NOT A CERTIFICATION
+- A "not listed" result does NOT mean a number is safe. Caller numbers can be spoofed, and phone numbers can be reassigned. Absence from the list is not a clean bill of health.
+
+DATA SOURCE
+- Bundled dataset: PH Scam DB (MIT), frozen at a specific upstream revision. Refresh the bundle by replacing the JSON asset and rebuilding; the license file travels with the data.
+
+ABOUT
+- BantayScam PH is a non-profit, solo project. The Android client is open source (GPL-3.0-only). Backend, moderation, and records are private.
+- Attribution per GPLv3 section 7(b): "Based on BantayScam PH, created by DaemonSysPH - Al Francis Gabriel Bolima."
+
+This is a community-report lookup tool, not an official government or NTC statement.
