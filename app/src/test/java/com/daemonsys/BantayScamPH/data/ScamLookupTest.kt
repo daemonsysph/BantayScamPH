@@ -42,6 +42,16 @@ class ScamLookupTest {
     }
 
     @Test
+    fun `same listed number found through every accepted form`() {
+        val expected = "+639171234567"
+        for (form in listOf("09171234567", "+63 917 123 4567", "00639171234567", "9171234567")) {
+            val result = lookup().lookup(form)
+            assertTrue("$form should list", result is LookupResult.Listed)
+            assertEquals(expected, (result as LookupResult.Listed).normalized)
+        }
+    }
+
+    @Test
     fun `landline matches listed entry`() {
         val result = lookup().lookup("02 8123 4567")
         assertTrue(result is LookupResult.Listed)
@@ -49,15 +59,22 @@ class ScamLookupTest {
     }
 
     @Test
-    fun `unlisted number returns not listed with normalized value`() {
+    fun `unlisted valid number returns not listed with normalized value`() {
         val result = lookup().lookup("+639180000001")
         assertTrue(result is LookupResult.NotListed)
         assertEquals("+639180000001", (result as LookupResult.NotListed).normalized)
     }
 
     @Test
-    fun `invalid input does not crash lookup`() {
-        val result = lookup().lookup("not a number")
-        assertTrue(result is LookupResult.NotListed)
+    fun `invalid input returns invalid reason, never not listed`() {
+        val prose = lookup().lookup("not a number")
+        assertTrue(prose is LookupResult.Invalid)
+        assertEquals(PhoneNormalizer.Reason.HasText, (prose as LookupResult.Invalid).reason)
+
+        val short = lookup().lookup("1326")
+        assertEquals(PhoneNormalizer.Reason.TooShort, (short as LookupResult.Invalid).reason)
+
+        val foreign = lookup().lookup("+14155552671")
+        assertEquals(PhoneNormalizer.Reason.Foreign, (foreign as LookupResult.Invalid).reason)
     }
 }

@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.daemonsys.BantayScamPH.data.LookupResult
+import com.daemonsys.BantayScamPH.data.PhoneNormalizer
 import com.daemonsys.BantayScamPH.data.ScamDatabaseRepository
 import com.daemonsys.BantayScamPH.data.ScamEntry
 import kotlinx.coroutines.launch
@@ -44,24 +45,32 @@ fun BantayScamApp(repository: ScamDatabaseRepository) {
 
     LaunchedEffect(Unit) {
         runCatching {
-            val loaded = repository.load()
+            val loaded = repository.load().getOrThrow()
             databaseCount = loaded.database.count
             databaseStamp = loaded.database.upstreamGeneratedAt
             databaseReady = true
         }.onFailure {
-            databaseError = "The offline list could not be loaded. Reinstall the app to try again."
+            databaseError = "Could not open the offline list. Tap Check number to retry."
         }
     }
 
     fun performCheck() {
         loading = true
         scope.launch {
-            runCatching { repository.load() }
+            runCatching { repository.load().getOrThrow() }
                 .onSuccess { loaded -> lookup = loaded.lookup.lookup(input) }
-                .onFailure { lookup = LookupResult.NotListed("") }
+                // A failed load is reported by the footer status line, not a
+                // fabricated "not listed" result. The repository retries from
+                // scratch because it does not cache failures.
+                .onFailure {
+                    lookup = null
+                    databaseError = "Could not open the offline list. Tap Check number to retry."
+                }
             loading = false
         }
     }
+
+    val invalidMessage = (lookup as? LookupResult.Invalid)?.let { invalidReasonMessage(it.reason) }
 
     Scaffold { innerPadding ->
         Surface(
@@ -94,11 +103,15 @@ fun BantayScamApp(repository: ScamDatabaseRepository) {
                     label = { Text("Phone number") },
                     placeholder = { Text("0917 123 4567") },
                     singleLine = true,
-                    isError = lookup is LookupResult.NotListed && !loading,
+                    isError = !loading && invalidMessage != null,
                     supportingText = {
-                        if (lookup is LookupResult.NotListed && !loading) {
-                            Text("Not in the database. That does not mean the number is safe.")
+                        val message = when {
+                            !loading && invalidMessage != null -> invalidMessage
+                            !loading && lookup is LookupResult.NotListed ->
+                                "Not in the database. That does not mean the number is safe."
+                            else -> null
                         }
+                        message?.let { Text(it) }
                     },
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -114,6 +127,7 @@ fun BantayScamApp(repository: ScamDatabaseRepository) {
                 when (val result = lookup) {
                     is LookupResult.Listed -> ResultCard(entry = result.entry, e164 = result.normalized)
                     is LookupResult.NotListed -> NotListedCard(e164 = result.normalized)
+                    is LookupResult.Invalid -> Unit // error shows in the field's supporting text
                     null -> Unit
                 }
 
@@ -171,6 +185,20 @@ private fun NotListedCard(e164: String) {
             color = onContainer,
         )
     }
+}
+
+/** Maps a typed normalization reason to user-facing copy (English for now; brief 2 localizes it). */
+private fun invalidReasonMessage(reason: PhoneNormalizer.Reason): String = when (reason) {
+    PhoneNormalizer.Reason.Empty -> "Enter a phone number."
+    PhoneNormalizer.Reason.HasText ->
+        "That includes extra text. Enter only the number, for example 0917 123 4567."
+    PhoneNormalizer.Reason.MultipleNumbers ->
+        "That looks like more than one number. Check one number at a time."
+    PhoneNormalizer.Reason.Foreign -> "BantayScam checks Philippine (+63) numbers only."
+    PhoneNormalizer.Reason.TooShort ->
+        "That number looks incomplete. Use the full number, and include the area code for landlines."
+    PhoneNormalizer.Reason.NotRecognized ->
+        "That does not look like a complete Philippine number. Landlines need their area code, for example 02 8123 4567."
 }
 
 @Preview(showBackground = true)
