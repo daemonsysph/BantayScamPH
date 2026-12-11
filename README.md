@@ -63,6 +63,7 @@ The core features, the NTC complaint draft and the call screening that comes
 with the shared blocklist, stay free. If the project outgrows what volunteer
 time and small support can carry, the funding model gets re-analyzed before
 anything changes, and what changes is explained on the
-[beta page](https://daemonsys.com/bantayscam/) before it happens.
+[beta page](https://daemonsys.com/bantayscam/) before it happens. Any move
+toward commercialization goes to a user vote, and the vote can stop it.
 
 If BantayScam PH is useful to you, [buy me a coffee](https://buymeacoffee.com/daemonsys).
