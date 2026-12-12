@@ -21,6 +21,22 @@ feature release checks pass. The [beta page](https://daemonsys.com/bantayscam/)
 explains what the funding covers and how reported data is handled. The waitlist
 is open there.
 
+## Planned background scope (funded phase)
+
+The funded release adds a background component built on Android's
+event-driven services rather than a persistent process:
+
+- Auto-scan: incoming calls are screened against the bundled list and,
+  once enabled, the private screening service, before the call resolves.
+- Block or filter: reject with a reason, or warn with the report category
+  and date. The user picks per decision and can always allow a number
+  ("Kilala ko 'to") with priority over any flag.
+- SMS filtering comes last, either as the default messaging app or a
+  notification listener. No automatic SMS replies.
+
+Nothing scans before the user assigns the screening role and accepts the
+disclosure that incoming numbers reach the lookup service.
+
 ## The build
 
 - Kotlin and Jetpack Compose, Android 10 and later
