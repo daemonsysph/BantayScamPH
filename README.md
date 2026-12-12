@@ -24,7 +24,7 @@ is open there.
 ## The build
 
 - Kotlin and Jetpack Compose, Android 10 and later
-- Application ID `com.daemonsys.bantayscam`, display name `BantayScam PH`
+- Application ID `com.daemonsys.BantayScamPH`, display name `BantayScam PH`
 - Bundled lookup data: `app/src/main/assets/data/ph-scam-db.json`, with its MIT
   license in `app/src/main/assets/data/PH_SCAM_DB_LICENSE.txt`
 - Input is normalized to E.164 before lookup, so `0917 123 4567`,
@@ -32,6 +32,39 @@ is open there.
 - Landlines must include their area code; incomplete numbers are rejected with
   a reason rather than guessed
 - Nothing is uploaded. There is no network permission and no account
+
+## Building and forking
+
+You need a JDK (17 or newer; the pinned toolchain here is JDK 21), an
+Android SDK with platform 36, and git. The Gradle wrapper downloads the
+rest.
+
+PowerShell:
+
+    $env:JAVA_HOME = "<jdk home>"
+    .\gradlew.bat :app:assembleRelease
+
+Bash:
+
+    export JAVA_HOME="<jdk home>"
+    ./gradlew :app:assembleRelease
+
+Release signing reads `local.properties` in the project root (gitignored).
+A fork's configuration looks like this:
+
+    sdk.dir=<your Android SDK path>
+    storeFile=keystore/my-upload-key.jks
+    storePassword=<store password>
+    keyAlias=<key alias>
+    keyPassword=<key password>
+
+Generate your own upload key before shipping anywhere:
+
+    keytool -genkeypair -v -keystore keystore/my-upload-key.jks -alias my-alias -keyalg RSA -keysize 2048 -validity 10000
+
+Forks use their own signing key and their own Firebase project for the
+funded backend features. Nothing in the public client talks to the
+DaemonSysPH backend, and the client never asks for credentials.
 
 ## What the list can and cannot say
 
@@ -49,16 +82,21 @@ travel with the data.
 
 ## Privacy
 
-## Privacy
-
 - No contact list upload, no ads, no data sale
 - The bundled dataset is public and MIT-licensed; it contains no reporter identities
 
 ## License
 
-The Android client is published under GPL-3.0-only. The production backend,
-moderation tools, database, and credentials stay private, and forks use their
-own Firebase projects.
+The Android client is published under GPL-3.0-only (see `LICENSE` and
+`NOTICE`). The production backend, moderation tools, database, and
+credentials stay private in a separate repository, and forks use their own
+Firebase projects.
+
+The split is deliberate and it is the business model: the app and every
+offline feature are free and open source. The online services that come
+with the funded release, shared reports, call screening, and evidence
+handling, run on the proprietary backend and are not part of this
+repository.
 
 Attribution preserved per GPLv3 section 7(b): "Based on BantayScam PH,
 created by DaemonSysPH · Al Francis Gabriel Bolima".
